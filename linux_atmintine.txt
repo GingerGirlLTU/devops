@@ -1,0 +1,165 @@
+LINUX / DEVOPS KONTROLINIO ATMINTINĖ
+=====================================
+
+1. VARTOTOJAI IR GRUPĖS
+-----------------------
+sudo adduser jonas                  sukuria vartotoją su namų katalogu, paklausia slaptažodžio
+sudo useradd -m -s /bin/bash jonas  tas pats, žemesnio lygio: -m namų katalogas, -s shell
+sudo passwd jonas                   nustato / keičia slaptažodį
+sudo userdel -r jonas               ištrina vartotoją; -r kartu ištrina namų katalogą
+sudo groupadd devs                  sukuria grupę
+sudo groupdel devs                  ištrina grupę
+sudo usermod -aG devs jonas         prideda į grupę; -a pridėti (be jo išmes iš kitų grupių!), -G grupė
+sudo usermod -aG sudo jonas         suteikia sudo teises
+id jonas                            rodo UID, GID ir grupes
+groups jonas                        rodo vartotojo grupes
+su - jonas                          persijungia į kitą vartotoją; "-" užkrauna jo aplinką
+whoami                              kas aš esu
+who                                 kas šiuo metu prisijungęs
+cat /etc/passwd                     visi vartotojai
+cat /etc/group                      visos grupės
+
+
+2. TEISĖS
+---------
+ls -l  ->  -rwxr-x---
+           │└┬┘└┬┘└┬┘
+           │ │  │  └ kiti (others)
+           │ │  └ grupė (group)
+           │ └ savininkas (user)
+           └ tipas: - failas, d katalogas, l nuoroda
+
+r = 4 (skaityti), w = 2 (rašyti), x = 1 (vykdyti)
+7 = rwx, 6 = rw-, 5 = r-x, 4 = r--, 0 = ---
+
+chmod 750 failas                    savininkas rwx, grupė r-x, kiti nieko
+chmod 644 failas                    tipinis failas: savininkas rw, kiti tik skaito
+chmod 755 katalogas                 tipinis katalogas / skriptas
+chmod u+x failas                    prideda vykdymą savininkui (u/g/o/a = user/group/others/all)
+chmod go-w failas                   atima rašymą grupei ir kitiems
+chmod -R 755 katalogas              -R rekursyviai visam turiniui
+sudo chown jonas:devs failas        keičia savininką ir grupę
+sudo chown -R jonas katalogas       rekursyviai
+sudo chgrp devs failas              keičia tik grupę
+
+
+3. FIND (failų paieška)
+-----------------------
+find /home -name "*.txt"            pagal pavadinimą (-iname nekreipia dėmesio į raidžių dydį)
+find / -type f                      tik failai (d = katalogai)
+find / -type f -size +100M          failai didesni nei 100 MB (-size -1k mažesni nei 1 KB)
+find . -mtime -7                    pakeisti per paskutines 7 dienas
+find / -user jonas                  visi vartotojo failai
+find / -group devs                  visi grupės failai
+find . -perm 777                    failai su konkrečiomis teisėmis
+find . -empty                       tušti failai / katalogai
+find . -name "*.log" -delete        randa ir ištrina
+find . -name "*.sh" -exec chmod +x {} \;   kiekvienam rastam failui įvykdo komandą
+find / -name x 2>/dev/null          paslepia "Permission denied" klaidas
+
+
+4. GREP (teksto paieška)
+------------------------
+grep "žodis" failas                 ieško teksto faile
+grep -i "žodis" failas              nekreipia dėmesio į didžiąsias/mažąsias raides
+grep -r "žodis" /etc                rekursyviai visame kataloge
+grep -n "žodis" failas              rodo eilutės numerį
+grep -v "žodis" failas              eilutės, kuriose žodžio NĖRA
+grep -c "žodis" failas              suskaičiuoja atitikmenis
+grep -w "žodis" failas              tik pilnas žodis
+grep -l "žodis" *                   rodo tik failų pavadinimus
+grep "^root" /etc/passwd            ^ = eilutės pradžia, $ = eilutės pabaiga
+ps aux | grep apache                | perduoda vienos komandos išvestį kitai
+
+
+5. TARNYBOS (systemctl)
+-----------------------
+systemctl status ssh                būsena (active (running) = veikia)
+sudo systemctl start ssh            paleidžia
+sudo systemctl stop ssh             sustabdo
+sudo systemctl restart ssh          perkrauna
+sudo systemctl reload apache2       įkelia naują konfigūraciją nestabdydama
+sudo systemctl enable ssh           pasileis automatiškai įjungus kompiuterį
+sudo systemctl enable --now ssh     enable + start iš karto
+sudo systemctl disable ssh          išjungia automatinį paleidimą
+systemctl is-active ssh             trumpas atsakymas: active / inactive
+systemctl list-units --type=service visos tarnybos
+sudo systemctl daemon-reload        perskaito pakeistus tarnybų failus
+journalctl -u ssh -n 50             paskutinės 50 tarnybos žurnalo eilučių
+sudo ss -tlnp                       kokie prievadai atidaryti ir kas klausosi
+                                    (-t TCP, -l klausantys, -n skaičiais, -p programa)
+
+
+6. DOCKER
+---------
+docker ps                           veikiantys konteineriai
+docker ps -a                        visi konteineriai (ir sustabdyti)
+docker images                       atsisiųsti image'ai
+docker pull nginx                   atsisiunčia image
+docker run -d -p 8080:80 --name web nginx
+                                    -d fone, -p host:konteineris prievadai, --name vardas
+docker stop web                     sustabdo konteinerį
+docker start web                    paleidžia
+docker restart web                  perkrauna
+docker rm web                       ištrina konteinerį (-f priverstinai, net veikiantį)
+docker rmi nginx                    ištrina image
+docker logs web                     konteinerio žurnalai (-f sekti realiu laiku)
+docker exec -it web bash            įeiti į konteinerį (-i interaktyvus, -t terminalas)
+docker run -v /host/kelias:/kont/kelias ...   prijungia katalogą (volume)
+docker build -t mano-app .          sukuria image iš Dockerfile esamame kataloge
+sudo usermod -aG docker $USER       docker be sudo (po to atsijungti ir prisijungti)
+
+
+7. APACHE2
+----------
+sudo apt install apache2 -y         įdiegti
+/var/www/html                       default svetainės failai
+/etc/apache2/sites-available/       svetainių .conf failai
+/etc/apache2/sites-enabled/         įjungtos svetainės (nuorodos)
+sudo a2ensite mano.conf             įjungia svetainę
+sudo a2dissite 000-default.conf     išjungia svetainę
+sudo a2enmod rewrite                įjungia modulį
+sudo apache2ctl configtest          tikrina sintaksę (turi būti Syntax OK)
+apache2ctl -S                       rodo aktyvius virtualius hostus
+sudo systemctl reload apache2       pritaiko pakeitimus
+tail -f /var/log/apache2/error.log  klaidos realiu laiku
+curl -I http://localhost            ar svetainė atsako (200 OK)
+
+Virtualaus hosto pavyzdys (/etc/apache2/sites-available/mano-svetaine.conf):
+<VirtualHost *:80>
+    ServerName mano.ddns.net
+    DocumentRoot /var/www/mano-svetaine
+    ErrorLog ${APACHE_LOG_DIR}/mano-error.log
+    CustomLog ${APACHE_LOG_DIR}/mano-access.log combined
+</VirtualHost>
+
+
+8. SSH
+------
+sudo apt install openssh-server -y  įdiegti SSH serverį
+ssh user@IP                         prisijungti
+ssh -p 8443 user@IP                 prisijungti nurodytu prievadu
+exit  (arba Ctrl+D)                 atsijungti
+scp failas user@IP:/kelias          nukopijuoti failą į serverį
+/etc/ssh/sshd_config                SSH serverio nustatymai
+sudo sshd -t                        tikrina SSH konfigūraciją
+
+
+9. BENDROS
+----------
+sudo apt update                     atnaujina paketų sąrašą
+sudo apt install paketas -y         įdiegia
+sudo apt remove paketas             pašalina
+ip a                                IP adresai
+ping -c 3 IP                        ar pasiekiamas
+ps aux                              visi procesai
+top                                 procesai realiu laiku (q išeiti)
+kill PID  /  kill -9 PID            sustabdo procesą / priverstinai
+tar -czvf a.tar.gz katalogas/       supakuoja (c create, z gzip, v eiga, f failas)
+tar -xzvf a.tar.gz                  išpakuoja (x extract)
+df -h                               disko vieta (-h žmogui suprantamai)
+du -sh katalogas                    katalogo dydis
+nano failas                         redaguoti (Ctrl+O išsaugoti, Ctrl+X išeiti)
+cat / less / head / tail failas     rodyti failo turinį
+man komanda                         komandos žinynas
+history                             komandų istorija
