@@ -1,0 +1,41 @@
+info	Set up job	﻿2026-12-07T18:16:10.4265742Z Current runner version: '2.338.2'
+info	Set up job	2026-12-07T18:16:10.4296454Z ##[group]Runner Image Provisioner
+info	Set up job	2026-12-07T18:16:10.4297364Z Hosted Compute Agent
+info	Set up job	2026-12-07T18:16:10.4297990Z Version: 20261111.635
+info	Set up job	2026-12-07T18:16:10.4298782Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+info	Set up job	2026-12-07T18:16:10.4299563Z Build Date: 2026-11-11T01:49:01Z
+info	Set up job	2026-12-07T18:16:10.4300314Z Worker ID: {274d7a6c-b7fc-4785-9503-d320b599bbb7}
+info	Set up job	2026-12-07T18:16:10.4301131Z Region: northcentralus
+info	Set up job	2026-12-07T18:16:10.4302097Z Cloud: Azure
+info	Set up job	2026-12-07T18:16:10.4302762Z ##[endgroup]
+info	Set up job	2026-12-07T18:16:10.4304323Z ##[group]Operating System
+info	Set up job	2026-12-07T18:16:10.4305061Z Ubuntu
+info	Set up job	2026-12-07T18:16:10.4305632Z 26.04.1
+info	Set up job	2026-12-07T18:16:10.4306212Z LTS
+info	Set up job	2026-12-07T18:16:10.4306855Z ##[endgroup]
+info	Set up job	2026-12-07T18:16:10.4307444Z ##[group]Runner Image
+info	Set up job	2026-12-07T18:16:10.4308175Z Image: ubuntu-26.04
+info	Set up job	2026-12-07T18:16:10.4308827Z Version: 20261129.15.1
+info	Set up job	2026-12-07T18:16:10.4309962Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+info	Set up job	2026-12-07T18:16:10.4312040Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+info	Set up job	2026-12-07T18:16:10.4313126Z ##[endgroup]
+info	Set up job	2026-12-07T18:16:10.4314347Z ##[group]GITHUB_TOKEN Permissions
+info	Set up job	2026-12-07T18:16:10.4316799Z Contents: read
+info	Set up job	2026-12-07T18:16:10.4317469Z Metadata: read
+info	Set up job	2026-12-07T18:16:10.4318068Z Packages: read
+info	Set up job	2026-12-07T18:16:10.4318715Z ##[endgroup]
+info	Set up job	2026-12-07T18:16:10.4321040Z Secret source: Actions
+info	Set up job	2026-12-07T18:16:10.4322450Z Cache mode: write
+info	Set up job	2026-12-07T18:16:10.4323546Z Prepare workflow directory
+info	Set up job	2026-12-07T18:16:10.4712692Z Prepare all required actions
+info	Set up job	2026-12-07T18:16:10.4885858Z Complete job name: info
+info	Run whoami; pwd; ls -la	﻿2026-12-07T18:16:10.6117557Z ##[group]Run whoami; pwd; ls -la
+info	Run whoami; pwd; ls -la	2026-12-07T18:16:10.6118413Z ^[[36;1mwhoami; pwd; ls -la^[[0m
+info	Run whoami; pwd; ls -la	2026-12-07T18:16:10.6907025Z shell: /usr/bin/bash -e {0}
+info	Run whoami; pwd; ls -la	2026-12-07T18:16:10.6908115Z ##[endgroup]
+info	Run whoami; pwd; ls -la	2026-12-07T18:16:10.7325173Z runner
+info	Run whoami; pwd; ls -la	2026-12-07T18:16:10.7326229Z /home/runner/work/actions-praktika/actions-praktika
+info	Run whoami; pwd; ls -la	2026-12-07T18:16:10.7350314Z total 8
+info	Run whoami; pwd; ls -la	2026-12-07T18:16:10.7351112Z drwxr-xr-x 2 runner runner 4096 Dec  7 18:16 .
+info	Run whoami; pwd; ls -la	2026-12-07T18:16:10.7352400Z drwxr-xr-x 3 runner runner 4096 Dec  7 18:16 ..
+info	Complete job	﻿2026-12-07T18:16:10.7525462Z Cleaning up orphan processes
